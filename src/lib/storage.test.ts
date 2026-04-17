@@ -30,7 +30,13 @@ describe("storage helpers", () => {
     expect(loadProducts()).toEqual(sampleProducts);
   });
 
-  it("returns an empty array when there are no products in localStorage", () => {
-    expect(loadProducts()).toEqual([]);
+  it("returns fallback when there are no products in localStorage", () => {
+    expect(loadProducts(sampleProducts)).toEqual(sampleProducts);
+  });
+
+  it("returns fallback when products in localStorage are invalid", () => {
+    localStorage.setItem("products", "invalid-json");
+
+    expect(loadProducts(sampleProducts)).toEqual(sampleProducts);
   });
 });

@@ -1,11 +1,16 @@
 import { buildWhatsAppUrl } from "./whatsapp";
 
 describe("buildWhatsAppUrl", () => {
-  it("builds a WhatsApp URL with the expected encoded message", () => {
-    const url = buildWhatsAppUrl("iPhone 15 128GB");
+  it("includes phone in path and encodes the expected message", () => {
+    const phone = "5491122334455";
+    const productName = "iPhone 15 128GB";
+    const url = buildWhatsAppUrl(phone, productName);
+    const parsedUrl = new URL(url);
+    const encodedMessage = parsedUrl.searchParams.get("text");
 
-    expect(url).toBe(
-      "https://wa.me/?text=Hola%2C%20me%20interesa%20el%20iPhone%2015%20128GB%20que%20vi%20en%20la%20web"
+    expect(parsedUrl.pathname).toBe(`/${phone}`);
+    expect(decodeURIComponent(encodedMessage ?? "")).toBe(
+      `Hola, me interesa el ${productName} que vi en la web`
     );
   });
 });

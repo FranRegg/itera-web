@@ -6,12 +6,17 @@ export function saveProducts(products: Product[]): void {
   localStorage.setItem(PRODUCTS_STORAGE_KEY, JSON.stringify(products));
 }
 
-export function loadProducts(): Product[] {
+export function loadProducts(fallback: Product[] = []): Product[] {
   const storedProducts = localStorage.getItem(PRODUCTS_STORAGE_KEY);
 
   if (!storedProducts) {
-    return [];
+    return fallback;
   }
 
-  return JSON.parse(storedProducts) as Product[];
+  try {
+    const parsedProducts = JSON.parse(storedProducts);
+    return Array.isArray(parsedProducts) ? (parsedProducts as Product[]) : fallback;
+  } catch {
+    return fallback;
+  }
 }
