@@ -2,30 +2,30 @@ import type { Product } from "../types/product";
 
 export const seedProducts: Product[] = [
   {
-    id: "iphone-15-128gb",
+    id: "iphone-15-128",
     name: "iPhone 15",
     brand: "iPhone",
     capacity: "128GB",
-    price: 999,
-    image: "/images/iphone-15-128gb.jpg",
+    price: 1450000,
+    image: "/products/iphone15.png",
     featured: true
   },
   {
-    id: "samsung-s24-256gb",
+    id: "s24-256",
     name: "Samsung S24",
     brand: "Samsung",
     capacity: "256GB",
-    price: 949,
-    image: "/images/samsung-s24-256gb.jpg",
+    price: 1399000,
+    image: "/products/s24.png",
     featured: true
   },
   {
-    id: "xiaomi-14t-256gb",
+    id: "xiaomi-14t-256",
     name: "Xiaomi 14T",
     brand: "Xiaomi",
     capacity: "256GB",
-    price: 699,
-    image: "/images/xiaomi-14t-256gb.jpg",
+    price: 999000,
+    image: "/products/14t.png",
     featured: false
   }
 ];

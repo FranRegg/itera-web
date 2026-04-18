@@ -1,15 +1,16 @@
 import { loadProducts, saveProducts } from "./storage";
 import type { Product } from "../types/product";
+import { vi } from "vitest";
 
 describe("storage helpers", () => {
   const sampleProducts: Product[] = [
     {
-      id: "iphone-15-128gb",
+      id: "iphone-15-128",
       name: "iPhone 15",
       brand: "iPhone",
       capacity: "128GB",
-      price: 999,
-      image: "/images/iphone-15.jpg",
+      price: 1450000,
+      image: "/products/iphone15.png",
       featured: true
     }
   ];
@@ -38,5 +39,21 @@ describe("storage helpers", () => {
     localStorage.setItem("products", "invalid-json");
 
     expect(loadProducts(sampleProducts)).toEqual(sampleProducts);
+  });
+
+  it("returns fallback when localStorage getItem throws", () => {
+    vi.spyOn(Storage.prototype, "getItem").mockImplementation(() => {
+      throw new Error("read failed");
+    });
+
+    expect(loadProducts(sampleProducts)).toEqual(sampleProducts);
+  });
+
+  it("does not throw when localStorage setItem throws", () => {
+    vi.spyOn(Storage.prototype, "setItem").mockImplementation(() => {
+      throw new Error("write failed");
+    });
+
+    expect(() => saveProducts(sampleProducts)).not.toThrow();
   });
 });

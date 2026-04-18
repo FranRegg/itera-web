@@ -3,11 +3,21 @@ import type { Product } from "../types/product";
 const PRODUCTS_STORAGE_KEY = "products";
 
 export function saveProducts(products: Product[]): void {
-  localStorage.setItem(PRODUCTS_STORAGE_KEY, JSON.stringify(products));
+  try {
+    localStorage.setItem(PRODUCTS_STORAGE_KEY, JSON.stringify(products));
+  } catch {
+    // Ignore storage write errors to keep UI flows non-blocking.
+  }
 }
 
 export function loadProducts(fallback: Product[] = []): Product[] {
-  const storedProducts = localStorage.getItem(PRODUCTS_STORAGE_KEY);
+  let storedProducts: string | null = null;
+
+  try {
+    storedProducts = localStorage.getItem(PRODUCTS_STORAGE_KEY);
+  } catch {
+    return fallback;
+  }
 
   if (!storedProducts) {
     return fallback;
