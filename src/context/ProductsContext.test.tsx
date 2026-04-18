@@ -55,6 +55,21 @@ describe("ProductsContext", () => {
     expect(mockedSaveProducts).toHaveBeenLastCalledWith([...seedProducts, nextProduct]);
   });
 
+  it("does not add a product when id already exists", () => {
+    const { result } = renderHook(() => useProducts(), { wrapper });
+    const duplicateProduct: Product = {
+      ...seedProducts[0],
+      name: "Duplicate Name"
+    };
+
+    act(() => {
+      result.current.addProduct(duplicateProduct);
+    });
+
+    expect(result.current.products).toEqual(seedProducts);
+    expect(mockedSaveProducts).not.toHaveBeenCalled();
+  });
+
   it("updates a product by id and persists the next state", () => {
     const { result } = renderHook(() => useProducts(), { wrapper });
     const patch: Partial<Product> = {
@@ -71,6 +86,30 @@ describe("ProductsContext", () => {
     );
 
     expect(result.current.products).toEqual(expected);
+    expect(mockedSaveProducts).toHaveBeenLastCalledWith(expected);
+  });
+
+  it("keeps original id when update payload includes id", () => {
+    const { result } = renderHook(() => useProducts(), { wrapper });
+    const patch = {
+      id: "forced-id",
+      price: 1550000
+    } as unknown as Partial<Omit<Product, "id">>;
+
+    act(() => {
+      result.current.updateProduct("iphone-15-128", patch);
+    });
+
+    const expected = seedProducts.map((product) =>
+      product.id === "iphone-15-128"
+        ? { ...product, price: 1550000 }
+        : product
+    );
+
+    expect(result.current.products).toEqual(expected);
+    expect(result.current.products.find((product) => product.price === 1550000)?.id).toBe(
+      "iphone-15-128"
+    );
     expect(mockedSaveProducts).toHaveBeenLastCalledWith(expected);
   });
 
